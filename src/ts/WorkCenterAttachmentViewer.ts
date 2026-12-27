@@ -6,7 +6,7 @@
  * the user can inspect the file itself, not only its name.
  */
 import type { WorkCenterAttachmentRef } from "./WorkCenterSession";
-import { closeDialogWithMotion } from "@fest-lib/fl-ui";
+import { closeDialogWithMotion, startDialogEnter } from "@fest-lib/fl-ui";
 
 export type WorkCenterAttachmentOpenOptions = {
     host: HTMLElement;
@@ -134,4 +134,5 @@ export const openWorkCenterAttachment = async (
     host.append(dialog);
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    startDialogEnter(dialog);
 };
