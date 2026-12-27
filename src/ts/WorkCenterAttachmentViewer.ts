@@ -6,6 +6,7 @@
  * the user can inspect the file itself, not only its name.
  */
 import type { WorkCenterAttachmentRef } from "./WorkCenterSession";
+import { closeDialogWithMotion } from "@fest-lib/fl-ui";
 
 export type WorkCenterAttachmentOpenOptions = {
     host: HTMLElement;
@@ -104,11 +105,32 @@ export const openWorkCenterAttachment = async (
     }
 
     dialog.append(body);
-    dialog.addEventListener("close", () => dialog.remove());
-    dialog.addEventListener("click", (event) => {
-        if (event.target === dialog) dialog.close();
+    let closed = false;
+    const dismiss = (): void => {
+        if (closed) return;
+        closed = true;
+        closeDialogWithMotion(dialog, () => {
+            try {
+                if (dialog.open) dialog.close();
+            } catch {
+                /* already closed */
+            }
+            dialog.remove();
+        });
+    };
+    dialog.addEventListener("close", () => {
+        if (closed) return;
+        closed = true;
+        dialog.remove();
     });
-    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+    });
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dismiss();
+    });
+    close.addEventListener("click", () => dismiss());
     host.append(dialog);
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
