@@ -9,7 +9,7 @@
         min-block-size: 0;
         padding: max(var(--space-md), env(safe-area-inset-top, 0px))
             max(var(--space-md), env(safe-area-inset-right, 0px))
-            max(var(--space-md), env(safe-area-inset-bottom, 0px))
+            var(--space-md)
             max(var(--space-md), env(safe-area-inset-left, 0px));
         overflow: hidden;
         background: transparent;
@@ -322,7 +322,7 @@
         transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
         position: sticky;
         inset: auto;
-        inset-block-end: calc(var(--virtual-keyboard-height, env(keyboard-inset-height, 0px)) + env(safe-area-inset-bottom, 0px));
+        inset-block-end: var(--virtual-keyboard-height, env(keyboard-inset-height, 0px));
         min-block-size: var(--wc-composer-min, 4.5rem);
         block-size: max-content;
         max-block-size: min(72dvh, 75%);

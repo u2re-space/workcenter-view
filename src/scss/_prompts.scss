@@ -889,7 +889,7 @@
             max-inline-size: 100%;
             min-inline-size: 0;
             box-sizing: border-box;
-            padding-block-end: max(var(--space-xs), env(safe-area-inset-bottom, 0px));
+            padding-block-end: var(--space-xs);
             grid-template-columns: unset;
             grid-template-rows: unset;
             place-self: stretch;

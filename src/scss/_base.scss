@@ -23,7 +23,7 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0px, max-content) minmax(0px, 1fr);
         gap: var(--space-md);
-        padding-block: max(var(--space-md), env(safe-area-inset-top, 0px)) max(var(--space-md), env(safe-area-inset-bottom, 0px));
+        padding-block: max(var(--space-md), env(safe-area-inset-top, 0px)) var(--space-md);
         padding-inline: max(var(--space-md), env(safe-area-inset-left, 0px)) max(var(--space-md), env(safe-area-inset-right, 0px));
         overflow-y: auto;
         overflow-x: hidden;
